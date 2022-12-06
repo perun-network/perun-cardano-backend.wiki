@@ -52,7 +52,7 @@ The consumed script checks two separate properties, which togther guarantee the 
 
 In conclusion: upon every `Dispute` on channel, the executed (consumed script) validates the authenticity of the timestamp of the new channel state (i.e. the timestamp in the produced datum). Note that the channel datum already contains a timestamp upon opening, but the "rolling" timestamp and its authenticity only becomes relevant for the relative timelock upon the **first `Dispute` transaction**, as you can only `ForceClose` a state that has been disputed beforehand (i.e. every dispute starts the relative timelock from the beginning).
 
-## How we verify the expiration of a timelock
+### How we verify the expiration of a timelock
 So far we have established that upon execution of a script, the script has access to authenticated values representing the timestamp of the consumed UTXO and the Validity Range of the Consuming transaction (which is guaranteed to include the time of execution).
 Timelocks are only relevant for `ForceClose` transactions. When e.g. a party stops responding, another party can register ("dispute with") the latest channel state, thereby starting the relative timelock giving the other party a time to react, and then, upon expiration of the timelock, issue a `ForceClose` transaction, which closes the channel and distributes the funds according to the balance distribution of the latest state.
 The length of the relative timelock is fixed in the datum of the channel contract as the channel parameter `pTimeLock` (its integrity is verified by the script upon each interaction with the channel).
